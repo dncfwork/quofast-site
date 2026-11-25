@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening the app store… | QuoFast</title>
+<!-- Not for search engines: this is a click counter, not content. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://quofast.app/">
+<!--
+  Outbound click counter.
+
+  The funnel was dark between "someone opened the page" and "someone installed the app":
+  a link straight to the store leaves no trace we can read. Routing those links through
+  this page turns each click into one ordinary page view, which Cloudflare Web Analytics
+  already counts — so we learn how many people leave for the store, and from which page,
+  WITHOUT a tracker, a cookie, or anything stored on the visitor's device. That keeps the
+  privacy policy ("no cookies, nothing stored on your device") true as written.
+
+  Usage:  /go/?to=auto&from=invoice-generator
+    to   = ios | android | auto   (default auto: send each phone to its own store)
+    from = where the click came from; it stays in the URL, so Cloudflare shows it as a
+           distinct page and you can see which page sends people to the store.
+
+  The redirect waits a beat on purpose: a page that navigates away instantly can unload
+  before the analytics beacon reports, which would lose the very click we came here to count.
+-->
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --blue:#2563eb; --bg:#f8fafc; --card:#fff; --line:#e2e8f0; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink:#e2e8f0; --muted:#94a3b8; --bg:#0f172a; --card:#1e293b; --line:#334155; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:24px; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  .card { width:100%; max-width:360px; background:var(--card); border:1px solid var(--line);
+          border-radius:16px; padding:28px 24px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:18px; }
+  p { margin:0 0 18px; color:var(--muted); font-size:14px; line-height:1.5; }
+  .spin { width:26px; height:26px; margin:0 auto 18px; border:3px solid var(--line);
+          border-top-color:var(--blue); border-radius:50%; animation:s .8s linear infinite; }
+  @keyframes s { to { transform:rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation:none; } }
+  a.btn { display:block; margin-top:10px; padding:12px 16px; border-radius:10px;
+          background:var(--blue); color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
+  a.alt { display:block; margin-top:10px; color:var(--blue); font-size:14px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="spin" aria-hidden="true"></div>
+    <h1>Opening the app store…</h1>
+    <p id="sub">Taking you to QuoFast.</p>
+    <a class="btn" id="primary" href="https://quofast.app/">Continue</a>
+    <a class="alt" id="secondary" hidden href="https://quofast.app/">Other store</a>
+  </div>
+<script>
+(function () {
+  'use strict';
+  var IOS = 'https://apps.apple.com/my/app/quofast-quote-invoice/id6797022510';
+  var AND = 'https://play.google.com/store/apps/details?id=com.quofast.app';
+
+  function param(name) {
+    var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  }
+
+  // Only letters, digits, dash and underscore survive — this value is pasted into an
+  // outbound URL, so nothing else is allowed anywhere near it.
+  function clean(s) { return (s || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40); }
+
+  var from = clean(param('from')) || 'unknown';
+  // Where the visit itself came from (tiktok, a campaign, …), handed over by site.js so the
+  // original source survives the hop to the store.
+  var src = clean(param('src')) || 'website';
+  var to = (param('to') || 'auto').toLowerCase();
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var isAndroid = /Android/.test(ua);
+
+  // Play reads this back after install (Install Referrer), so the source survives the store.
+  // Apple's ct= is the equivalent campaign token on an App Store link.
+  function androidUrl() {
+    return AND + '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=website&utm_content=' + from);
+  }
+  function iosUrl() { return IOS + '?ct=' + encodeURIComponent(src + '_' + from); }
+
+  var target, other = '';
+  if (to === 'ios') target = iosUrl();
+  else if (to === 'android') target = androidUrl();
+  else if (isIOS) target = iosUrl();
+  else if (isAndroid) target = androidUrl();
+  else { target = iosUrl(); other = androidUrl(); }   // desktop: offer both
+
+  var primary = document.getElementById('primary');
+  primary.href = target;
+  primary.textContent = (target === iosUrl()) ? 'Open the App Store' : 'Open Google Play';
+
+  if (other) {
+    var sec = document.getElementById('secondary');
+    sec.href = other; sec.hidden = false; sec.textContent = 'Get it on Google Play';
+    document.getElementById('sub').textContent = 'Choose your store.';
+    return; // desktop: let the visitor pick, don't auto-redirect
+  }
+
+  // Give the analytics beacon a moment to report this view before we navigate away.
+  setTimeout(function () { location.replace(target); }, 600);
+})();
+</script>
+<!-- Cloudflare Web Analytics — the same beacon as every other page. Counting this view IS
+     the measurement; nothing is stored on the visitor's device. -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+  data-cf-beacon='{"token": "8e151e216c9f42b587acf8e1618d88a7"}'></script>
+</body>
+</html>

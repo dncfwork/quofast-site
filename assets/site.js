@@ -301,8 +301,8 @@
     }
   };
 
-  var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.quofast.app';
-  var APP_STORE_URL = 'https://apps.apple.com/my/app/quofast-quote-invoice/id6797022510';
+  // The store URLs live in /go/index.html now — it is the one page that builds them, so the
+  // ids are not repeated here. The raw hrefs in the HTML remain the no-JS fallback.
   var STORAGE_KEY = 'qf-lang';
 
   var root = document.documentElement;
@@ -378,23 +378,42 @@
   var source = (params.get('src') || params.get('utm_source') || 'website')
     .toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32) || 'website';
 
-  function playLink(placement) {
-    var referrer = 'utm_source=' + source + '&utm_medium=website&utm_content=' + placement;
-    return PLAY_URL + '&referrer=' + encodeURIComponent(referrer);
-  }
-
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
   // iPadOS reports itself as a Mac; a touch screen gives it away.
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-  each('a[data-store="android"]', function (a) {
-    a.href = playLink(a.getAttribute('data-placement') || 'page');
-  });
+  /**
+   * Store links go through /go/ instead of straight to the store.
+   *
+   * A link that leaves for the store leaves no trace we can read, so the stretch between
+   * "opened the page" and "installed the app" was dark. /go/ is an ordinary page, so the
+   * click becomes one ordinary page view — which Cloudflare Web Analytics already counts.
+   * No tracker, no cookie, nothing stored on the visitor's device, so the privacy policy
+   * stays true as written.
+   *
+   * Only tokens are passed, never a URL: /go/ rebuilds the store link from its own
+   * constants, so nothing here can be turned into an open redirect. The raw store href in
+   * the HTML stays as the no-JS fallback.
+   */
+  function placementOf(a) {
+    var p = a.getAttribute('data-placement');
+    if (p) return p.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 30) || 'page';
+    var file = location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '');
+    return file.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 30) || 'home';
+  }
+
+  function goLink(to, a) {
+    return '/go/?to=' + to +
+      '&from=' + encodeURIComponent(placementOf(a)) +
+      '&src=' + encodeURIComponent(source);
+  }
+
+  each('a[data-store="android"]', function (a) { a.href = goLink('android', a); });
+  each('a[data-store="ios"]', function (a) { a.href = goLink('ios', a); });
   // "Download" buttons go straight to the right store on a phone, and to the badges on a computer.
   each('a[data-store="auto"]', function (a) {
-    if (isAndroid) a.href = playLink(a.getAttribute('data-placement') || 'page');
-    else if (isIOS) a.href = APP_STORE_URL;
+    if (isAndroid || isIOS) a.href = goLink('auto', a);
   });
   if (isAndroid) each('.stores', function (el) { el.classList.add('android-first'); });
 
