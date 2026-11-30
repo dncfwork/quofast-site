@@ -1,4 +1,6 @@
 User-agent: *
+# Design-system working files, not pages. Published by GitHub Pages but not for readers.
+Disallow: /docs/
 Allow: /
 
 Sitemap: https://quofast.app/sitemap.xml

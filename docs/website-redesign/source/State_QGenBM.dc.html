@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QuoFast — Quotation generator · BM (Contoh sebut harga)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Sora:wght@800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#0A4CE6;text-decoration:none}a:hover{color:#0838B8}
+input,select,button{font:inherit}button{cursor:pointer}input:focus,select:focus{outline:2px solid #0A4CE6;outline-offset:1px}
+.navy{background-color:#050E2B;background-image:radial-gradient(ellipse 60% 55% at 74% 40%,rgba(31,98,255,.32),transparent 70%),linear-gradient(rgba(120,170,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.08) 1px,transparent 1px);background-size:auto,40px 40px,40px 40px}
+.grad{background:#0A4CE6}.gridw{background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:20px 20px}.grad.gridw{background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(#0A4CE6,#0A4CE6);background-size:20px 20px,20px 20px,auto}.gridl{background-image:linear-gradient(rgba(10,76,230,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,76,230,.06) 1px,transparent 1px);background-size:40px 40px}
+@keyframes riseA{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes riseB{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes blurA{from{opacity:0;filter:blur(12px);transform:translateY(14px)}to{opacity:1;filter:blur(0);transform:none}}@keyframes blurB{from{opacity:0;filter:blur(12px);transform:translateY(14px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes lift{from{opacity:0;transform:translateY(48px) scale(.96)}to{opacity:1;transform:none}}@keyframes bumpA{0%,100%{transform:scale(1)}40%{transform:scale(1.08)}}@keyframes bumpB{0%,100%{transform:scale(1)}40%{transform:scale(1.08)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(127,212,255,.6)}100%{box-shadow:0 0 0 9px rgba(127,212,255,0)}}@keyframes shine{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes scanA{0%{top:6%}50%{top:88%}100%{top:6%}}@keyframes scanB{0%{top:6%}50%{top:88%}100%{top:6%}}@keyframes fillA{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}@keyframes fillB{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}@keyframes ringdash{from{stroke-dashoffset:214}}
+.r{animation:riseA .6s cubic-bezier(.2,.8,.2,1) both}.d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.24s}.d4{animation-delay:.36s}.d5{animation-delay:.48s}.d6{animation-delay:.8s}
+.lift{animation:lift 1s cubic-bezier(.2,.8,.2,1) .45s both}.live{animation:ring 1.8s ease-out 1s infinite}.nudge{animation:nudge 1.6s ease-in-out infinite}.halo{animation:glow 5s ease-in-out infinite}.floaty{animation:floaty 6s ease-in-out infinite}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-130%);animation:shine 4.5s ease-in-out 2.4s infinite;pointer-events:none}
+.press{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.press:hover{transform:translateY(-2px)}.press:active{transform:scale(.97)}.card{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(10,76,230,.4)}
+.marq{display:flex;width:max-content;animation:marq 34s linear infinite}.marq:hover{animation-play-state:paused}.ringc{animation:ringdash 1.4s cubic-bezier(.2,.8,.2,1) .3s both}
+@supports (animation-timeline:view()){.sv{animation:riseA linear both;animation-timeline:view();animation-range:entry 0% entry 70%}.ringc{animation:ringdash linear both;animation-timeline:view();animation-range:entry 20% cover 45%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1000px; overflow: hidden; position: relative; background: #F7F9FD">
+<dc-import name="QuoteGen" init-lang="bm" hint-size="1440px,4300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

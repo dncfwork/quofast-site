@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QuoFast — Language · BM</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#0A4CE6;text-decoration:none}a:hover{color:#0836A8}
+.grid-d{background-color:#050E2B;background-image:radial-gradient(ellipse 60% 55% at 72% 42%,rgba(31,98,255,.32),transparent 70%),linear-gradient(rgba(120,170,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.08) 1px,transparent 1px);background-size:auto,40px 40px,40px 40px}
+.grid-l{background-image:linear-gradient(rgba(10,76,230,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(10,76,230,.06) 1px,transparent 1px);background-size:40px 40px}
+input,select,button{font:inherit}button{cursor:pointer}
+input:focus,select:focus{outline:2px solid #0A4CE6;outline-offset:1px}
+@keyframes riseA{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes riseB{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes blur{from{opacity:0;filter:blur(12px);transform:translateY(14px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes lift{from{opacity:0;transform:translateY(48px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bumpA{0%,100%{transform:scale(1)}40%{transform:scale(1.06)}}@keyframes bumpB{0%,100%{transform:scale(1)}40%{transform:scale(1.06)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(127,212,255,.6)}100%{box-shadow:0 0 0 9px rgba(127,212,255,0)}}
+@keyframes shine{0%{transform:translateX(-130%)}35%,100%{transform:translateX(130%)}}@keyframes marq{to{transform:translateX(-50%)}}@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.r{animation:riseA .7s cubic-bezier(.2,.8,.2,1) both}.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}.d5{animation-delay:.54s}.d6{animation-delay:.9s}
+.blur{animation:blur .9s cubic-bezier(.2,.8,.2,1) both}.lift{animation:lift 1s cubic-bezier(.2,.8,.2,1) .5s both}.live{animation:ring 1.8s ease-out 1s infinite}.nudge{animation:nudge 1.6s ease-in-out infinite}.halo{animation:glow 5s ease-in-out infinite}
+.shine{position:relative;overflow:hidden}.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-130%);animation:shine 4.5s ease-in-out 2.4s infinite;pointer-events:none}
+.press{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.press:hover{transform:translateY(-2px)}.press:active{transform:scale(.97)}
+.card{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(10,40,120,.45)}
+.marq{display:flex;width:max-content;animation:marq 32s linear infinite}.marq:hover{animation-play-state:paused}
+@supports (animation-timeline:view()){.sv{animation:riseA linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1120px; overflow: hidden; position: relative; background: #050E2B">
+<dc-import name="BlueprintPlus" init-lang="bm" hint-size="1440px,6550px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

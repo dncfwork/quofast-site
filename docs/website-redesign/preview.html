@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blueprint design system — step 1 preview</title>
+<link rel="stylesheet" href="../../assets/blueprint.css">
+<style>
+  /* Preview-only scaffolding. None of this ships on a real page. */
+  .pv-sec { padding: 56px 0; border-bottom: 1px solid var(--line-faint); }
+  .pv-sec > .bp-wrap > h2 { margin-bottom: 6px; }
+  .pv-note { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+  .pv-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .pv-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .pv-sw { border: 1px solid var(--line); border-radius: var(--r-card-sm); overflow: hidden; font-size: 12px; }
+  .pv-sw i { display: block; height: 56px; }
+  .pv-sw b { display: block; padding: 8px 10px 2px; font-family: var(--font-body); color: var(--ink); }
+  .pv-sw code { display: block; padding: 0 10px 10px; color: var(--muted); }
+  .pv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+</style>
+</head>
+<body>
+
+<a class="bp-sr bp-skip" href="#main">Skip to content</a>
+
+<!-- ─── Shared header. Copy this block onto every page; set aria-current on the live link. ─── -->
+<header class="bp-header">
+  <nav class="bp-nav" aria-label="Main">
+    <a class="bp-logo" href="../../index.html" aria-label="QuoFast home">
+      <svg width="30" height="30" viewBox="108 118 800 800" aria-hidden="true">
+        <circle cx="508" cy="518" r="203" fill="none" stroke="#0A4CE6" stroke-width="89"/>
+        <line x1="546" y1="572" x2="716" y2="742" stroke="#0A4CE6" stroke-width="80"/>
+        <path d="M92,0 L0,175 L46,175 L30,305 L120,126 L68,126 Z" fill="#14C6B3"
+              transform="translate(737,763) rotate(-45) translate(-60,-152.5)"/>
+      </svg>
+      <span class="bp-logo-word">QUO<b>FAST</b></span>
+    </a>
+
+    <button class="bp-menu-btn" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M3 5h14M3 10h14M3 15h14"/>
+      </svg>
+    </button>
+
+    <div class="bp-links">
+      <a href="#">How it works</a>
+      <a href="#">Features</a>
+      <a href="#">Why QuoFast</a>
+      <a href="#">Pricing</a>
+      <a href="#">Free tools</a>
+      <a href="#" aria-current="page">FAQ</a>
+    </div>
+
+    <button class="btn btn-primary shine" type="button" data-download>Download free</button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ─── Navy surface ─── -->
+  <section class="navy">
+    <div class="bp-wrap" style="padding-block: 72px 80px">
+      <span class="pill live r d1" style="background: rgba(127,212,255,.12); color: var(--cyan)">
+        <span style="width:7px;height:7px;border-radius:99px;background:var(--cyan)"></span>
+        LIVE · Now on App Store &amp; Google Play
+      </span>
+      <h1 class="blur-in d2" style="margin: 20px 0 0; max-width: 16ch">
+        Quote on the spot.<br><span style="color: var(--cyan)">Invoice when it's done.</span>
+      </h1>
+      <p class="r d3" style="margin: 20px 0 28px; max-width: 54ch; font-size: 19px">
+        The navy surface, the blueprint grid and the radial glow are one class — <code style="color:var(--cyan)">.navy</code>.
+        Headings are Space Grotesk, body is Inter, both served from this site.
+      </p>
+      <div class="bp-badges r d4">
+        <a href="https://apps.apple.com/my/app/quofast-quote-invoice/id6797022510">
+          <img src="../../assets/badges/app-store-en.svg" alt="Download on the App Store" width="156" height="52">
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.quofast.app">
+          <img src="../../assets/badges/google-play-en.png" alt="Get it on Google Play" width="176" height="52">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Type ─── -->
+  <section class="pv-sec">
+    <div class="bp-wrap">
+      <h2>Type scale</h2>
+      <p class="pv-note">Space Grotesk 700 for headings (tight tracking), Inter for everything else. Both fluid — resize the window.</p>
+      <h1 style="margin-bottom: 14px">Quote on the spot</h1>
+      <h2 style="margin-bottom: 14px">The quote that wins the job</h2>
+      <h3 style="margin-bottom: 14px">Send it and get paid</h3>
+      <p style="max-width: 62ch; margin-bottom: 10px">Body copy at 16px. Pick a client from your phone contacts and list what you are charging for — work, hours or materials — with quantity and unit price.</p>
+      <p class="label">Label in caps</p>
+    </div>
+  </section>
+
+  <!-- ─── Colour ─── -->
+  <section class="pv-sec grid-l">
+    <div class="bp-wrap">
+      <h2>Colour</h2>
+      <p class="pv-note">This section sits on <code>.grid-l</code> — the light blueprint background.</p>
+      <div class="pv-swatches">
+        <div class="pv-sw"><i style="background:#050E2B"></i><b>Navy</b><code>#050E2B</code></div>
+        <div class="pv-sw"><i style="background:#0A4CE6"></i><b>Cobalt</b><code>#0A4CE6</code></div>
+        <div class="pv-sw"><i style="background:#0836A8"></i><b>Cobalt hover</b><code>#0836A8</code></div>
+        <div class="pv-sw"><i style="background:#7FD4FF"></i><b>Cyan</b><code>#7FD4FF</code></div>
+        <div class="pv-sw"><i style="background:#14C6B3"></i><b>Bolt teal</b><code>#14C6B3</code></div>
+        <div class="pv-sw"><i style="background:#0B1630"></i><b>Ink</b><code>#0B1630</code></div>
+        <div class="pv-sw"><i style="background:#47546E"></i><b>Body</b><code>#47546E</code></div>
+        <div class="pv-sw"><i style="background:#E9F8EF"></i><b>Paid</b><code>#E9F8EF</code></div>
+        <div class="pv-sw"><i style="background:#FFF4E0"></i><b>Unpaid</b><code>#FFF4E0</code></div>
+        <div class="pv-sw"><i style="background:#FDECEC"></i><b>Overdue</b><code>#FDECEC</code></div>
+        <div class="pv-sw"><i style="background:#1FA855"></i><b>WhatsApp</b><code>#1FA855</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Buttons and cards ─── -->
+  <section class="pv-sec">
+    <div class="bp-wrap">
+      <h2>Buttons, cards, chips</h2>
+      <p class="pv-note">Hover lifts 2px, press scales to .97, every target is at least 44px tall.</p>
+      <div class="pv-row" style="margin-bottom: 30px">
+        <button class="btn btn-primary shine" type="button" data-download>Download free</button>
+        <button class="btn btn-ghost" type="button">See how it works →</button>
+        <span class="pill" style="background: var(--paid-bg); color: var(--paid-fg)">Paid</span>
+        <span class="pill" style="background: var(--unpaid-bg); color: var(--unpaid-fg)">Unpaid</span>
+        <span class="pill" style="background: var(--overdue-bg); color: var(--overdue-fg)">Overdue</span>
+      </div>
+      <div class="pv-cards">
+        <div class="card"><h3 style="margin-bottom:8px">Quote → invoice</h3><p>One tap turns an accepted quotation into an invoice.</p></div>
+        <div class="card"><h3 style="margin-bottom:8px">Who owes you</h3><p>Outstanding, collected, overdue — on one screen.</p></div>
+        <div class="card"><h3 style="margin-bottom:8px">Document scanner</h3><p>Photograph a receipt, keep it with the job.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Closing CTA ─── -->
+  <section class="navy">
+    <div class="bp-wrap" style="padding-block: 64px">
+      <h2 style="max-width: 18ch">Your next quote could be out before you leave the driveway.</h2>
+      <p style="margin: 16px 0 26px; max-width: 52ch">Free to download. 7 days of Pro, no card needed.</p>
+      <div class="bp-badges">
+        <a href="https://apps.apple.com/my/app/quofast-quote-invoice/id6797022510">
+          <img src="../../assets/badges/app-store-en.svg" alt="Download on the App Store" width="156" height="52">
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.quofast.app">
+          <img src="../../assets/badges/google-play-en.png" alt="Get it on Google Play" width="176" height="52">
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ─── Shared footer ─── -->
+<footer class="bp-footer navy">
+  <div class="bp-wrap">
+    <div class="bp-footer-grid">
+      <div>
+        <a class="bp-logo" href="../../index.html" aria-label="QuoFast home" style="margin-bottom:14px">
+          <svg width="28" height="28" viewBox="108 118 800 800" aria-hidden="true">
+            <circle cx="508" cy="518" r="203" fill="none" stroke="#fff" stroke-width="89"/>
+            <line x1="546" y1="572" x2="716" y2="742" stroke="#fff" stroke-width="80"/>
+            <path d="M92,0 L0,175 L46,175 L30,305 L120,126 L68,126 Z" fill="#14C6B3"
+                  transform="translate(737,763) rotate(-45) translate(-60,-152.5)"/>
+          </svg>
+          <span class="bp-logo-word">QUO<b>FAST</b></span>
+        </a>
+        <p style="max-width: 34ch; font-size: 14px">Quotations and invoices for small businesses in Malaysia.</p>
+      </div>
+      <div class="bp-footer-links" style="max-width: 540px">
+        <a href="#">How it works</a><a href="#">Features</a><a href="#">Why QuoFast</a>
+        <a href="#">Pricing</a><a href="#">FAQ</a>
+        <a href="#">Free quotation generator</a><a href="#">Free invoice generator</a>
+        <a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a>
+        <a href="mailto:support@quofast.app">support@quofast.app</a>
+      </div>
+    </div>
+    <p class="bp-footer-fine">© 2026 QuoFast · No cookies, nothing stored on your device.</p>
+  </div>
+</footer>
+
+<!-- ─── Download modal. One copy per page, at the end of <body>. ─── -->
+<div class="bp-modal-backdrop" id="bp-download" hidden>
+  <div class="bp-modal" role="dialog" aria-modal="true" aria-labelledby="bp-dl-title">
+    <button class="bp-modal-close" type="button" data-download-close aria-label="Close">×</button>
+    <div>
+      <p class="label" style="margin-bottom: 8px">Get the app</p>
+      <h3 id="bp-dl-title" style="margin-bottom: 6px">Get QuoFast on your phone</h3>
+      <p>Scan with your phone camera, or tap your store below.</p>
+    </div>
+    <div class="bp-qr-cols">
+      <div class="bp-qr-col">
+        <span class="label">iPhone</span>
+        <img class="bp-qr" src="../../assets/img/qr-app-store.svg" alt="QR code to the App Store listing" width="150" height="150">
+        <a href="https://apps.apple.com/my/app/quofast-quote-invoice/id6797022510">
+          <img src="../../assets/badges/app-store-en.svg" alt="Download on the App Store" width="135" height="45">
+        </a>
+      </div>
+      <div class="bp-qr-col">
+        <span class="label">Android</span>
+        <img class="bp-qr" src="../../assets/img/qr-google-play.svg" alt="QR code to the Google Play listing" width="150" height="150">
+        <a href="https://play.google.com/store/apps/details?id=com.quofast.app">
+          <img src="../../assets/badges/google-play-en.png" alt="Get it on Google Play" width="152" height="45">
+        </a>
+      </div>
+    </div>
+    <div class="bp-ticks">
+      <span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#12643A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg> No card needed</span>
+      <span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#12643A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg> Cancel anytime</span>
+      <span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#12643A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg> 7 days of Pro free</span>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/blueprint.js" defer></script>
+</body>
+</html>

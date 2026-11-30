@@ -1,0 +1,221 @@
+{
+  "v": 3,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-11-28T15:59:44Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "title": "QuoFast 官网改版 · 3 种风格",
+  "pages": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "boards": {
+    "BlueprintPlus.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 6550,
+      "title": "A+ · Blueprint Pro+ — Home",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "State_Download.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1120,
+      "title": "Home ① Download free / Start trial → download window",
+      "is_interactive": true
+    },
+    "State_LangBM.dc.html": {
+      "x": 1520,
+      "y": 2480,
+      "w": 1440,
+      "h": 1120,
+      "title": "Home ③ Language → BM",
+      "is_interactive": true
+    },
+    "State_LangZH.dc.html": {
+      "x": 1520,
+      "y": 3720,
+      "w": 1440,
+      "h": 1120,
+      "title": "Home ④ Language → 中文",
+      "is_interactive": true
+    },
+    "HowItWorks.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 4300,
+      "title": "Nav → How it works",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Features.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 4700,
+      "title": "Nav → Features",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "WhyQuoFast.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 2800,
+      "title": "Nav → Why QuoFast",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Pricing.dc.html": {
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 3500,
+      "title": "Nav → Pricing",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "FAQ.dc.html": {
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 3200,
+      "title": "Nav → FAQ (all answers open)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "QuoteGen.dc.html": {
+      "x": 0,
+      "y": 7900,
+      "w": 1440,
+      "h": 4300,
+      "title": "Footer → Free quotation generator",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "State_QGenPDF.dc.html": {
+      "x": 1520,
+      "y": 7900,
+      "w": 1440,
+      "h": 1000,
+      "title": "Quotation generator → Download PDF",
+      "is_interactive": true
+    },
+    "State_QGenBM.dc.html": {
+      "x": 1520,
+      "y": 9020,
+      "w": 1440,
+      "h": 1000,
+      "title": "Quotation generator → BM",
+      "is_interactive": true
+    },
+    "InvoiceGen.dc.html": {
+      "x": 3040,
+      "y": 7900,
+      "w": 1440,
+      "h": 4500,
+      "title": "Footer → Free invoice generator",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "State_IGenPDF.dc.html": {
+      "x": 4560,
+      "y": 7900,
+      "w": 1440,
+      "h": 1000,
+      "title": "Invoice generator → Download PDF",
+      "is_interactive": true
+    },
+    "State_IGenBM.dc.html": {
+      "x": 4560,
+      "y": 9020,
+      "w": 1440,
+      "h": 1000,
+      "title": "Invoice generator → BM",
+      "is_interactive": true
+    },
+    "Privacy.dc.html": {
+      "x": 6080,
+      "y": 7900,
+      "w": 1440,
+      "h": 2900,
+      "title": "Footer → Privacy",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Terms.dc.html": {
+      "x": 7600,
+      "y": 7900,
+      "w": 1440,
+      "h": 3400,
+      "title": "Footer → Terms",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "State_Phone1.dc.html": {
+      "x": 1520,
+      "y": 1240,
+      "w": 1440,
+      "h": 1120,
+      "title": "Home ② Hero phones · after sending (toast + new invoice on top)",
+      "is_interactive": true
+    }
+  },
+  "order": [
+    "BlueprintPlus.dc.html",
+    "State_Download.dc.html",
+    "State_Phone1.dc.html",
+    "State_LangBM.dc.html",
+    "State_LangZH.dc.html",
+    "HowItWorks.dc.html",
+    "Features.dc.html",
+    "WhyQuoFast.dc.html",
+    "Pricing.dc.html",
+    "FAQ.dc.html",
+    "QuoteGen.dc.html",
+    "State_QGenPDF.dc.html",
+    "State_QGenBM.dc.html",
+    "InvoiceGen.dc.html",
+    "State_IGenPDF.dc.html",
+    "State_IGenBM.dc.html",
+    "Privacy.dc.html",
+    "Terms.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "x": 0,
+      "y": -320,
+      "text": "Home + what each button opens",
+      "maxW": 2960
+    },
+    "t2": {
+      "kind": "title1",
+      "x": 3040,
+      "y": -320,
+      "text": "Navigation pages",
+      "maxW": 7520
+    },
+    "t3": {
+      "kind": "title1",
+      "x": 0,
+      "y": 7580,
+      "text": "Footer pages + what their buttons open",
+      "maxW": 9040
+    },
+    "n1": {
+      "x": 0,
+      "y": 6650,
+      "w": 900,
+      "size": "l",
+      "fill": "blue",
+      "text": "不需要新页面的按钮：\n• App Store / Google Play 徽章 → 打开真实的商店页面\n• 首屏两部手机循环播放：后面开单 → 弹出「Invoice sent」→ 前面列表顶部出现新发票（见 ②）\n• 所有页面的「Download free」「Start 7-day free trial」→ 同一个下载窗口（见 ①）\n• 首页 FAQ → 原地展开答案；FAQ 页面里答案全部展开\n• Features / FAQ 页面顶部的小按钮 → 跳到同页的对应段落\n• 条款和隐私页左边目录 → 跳到同页的对应条款\n• support@quofast.app → 打开邮件 app"
+    }
+  }
+}
