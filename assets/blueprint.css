@@ -382,6 +382,9 @@ button { cursor: pointer; }
 .plan-year .price { color: #fff; }
 .plan-year .price span { color: var(--navy-text-dim); }
 .plan-eq { font-size: 14px; color: var(--navy-text-dim); margin-top: -8px; }
+/* The crossed-out figure is what twelve monthly payments would have cost; it earns the
+   44% claim on the flag above without the visitor doing the multiplication. */
+.plan-eq s { opacity: .62; text-decoration-thickness: 1px; }
 .plan-flag {
   position: absolute; top: -13px; left: 24px; padding: 5px 12px; border-radius: 99px;
   background: #5EEAD4; color: #053B36; font-size: 12px; font-weight: 700;
