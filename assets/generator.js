@@ -33,13 +33,11 @@
       due: 'AMOUNT DUE',
       balance: 'BALANCE DUE',
       reset: 'Clear this document and start again?',
-      ui: { desc: 'Description', qty: 'Qty', unit: 'Unit', unitHint: 'sqft, hour, trip…', price: 'Unit price',
+      ui: { desc: 'Description', qty: 'Qty', unit: 'Unit', unitHint: '', price: 'Unit price',
             hint: 'What are you charging for?', remove: 'Remove this item' },
-      items: [
-        { desc: 'Floor tiling — supply and lay', qty: 600, unit: 'sqft', price: 12 },
-        { desc: 'Interior wall painting (2 coats)', qty: 400, unit: 'sqft', price: 3.5 },
-        { desc: 'Plumbing point relocation', qty: 5, unit: 'nos', price: 120 }
-      ]
+      /* One empty line. The form is not a demo — people know what goes in it, and a sample
+         they have to delete first is work, not help. */
+      items: [{ desc: '', qty: '', unit: '', price: '' }]
     },
     ms: {
       months: ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'],
@@ -51,13 +49,11 @@
       due: 'PERLU DIBAYAR',
       balance: 'BAKI PERLU DIBAYAR',
       reset: 'Kosongkan dokumen ini dan mula semula?',
-      ui: { desc: 'Keterangan', qty: 'Kuantiti', unit: 'Unit', unitHint: 'kaki persegi, jam, trip…', price: 'Harga seunit',
+      ui: { desc: 'Keterangan', qty: 'Kuantiti', unit: 'Unit', unitHint: '', price: 'Harga seunit',
             hint: 'Apa yang anda caj?', remove: 'Buang item ini' },
-      items: [
-        { desc: 'Kerja jubin lantai — bekal dan pasang', qty: 600, unit: 'sqft', price: 12 },
-        { desc: 'Cat dinding dalam (2 lapisan)', qty: 400, unit: 'sqft', price: 3.5 },
-        { desc: 'Pindah titik paip', qty: 5, unit: 'nos', price: 120 }
-      ]
+      /* One empty line. The form is not a demo — people know what goes in it, and a sample
+         they have to delete first is work, not help. */
+      items: [{ desc: '', qty: '', unit: '', price: '' }]
     }
   }[LANG];
 
@@ -109,7 +105,9 @@
     var code = val('currency');
     if (code === 'OTHER') {
       /* Whatever they typed, falling back to the code itself so the preview is never blank. */
-      return { prefix: val('currencySymbol') || 'OTHER', dp: 2 };
+      /* Empty until they type one — printing the literal word "OTHER" beside every
+         amount is worse than printing no symbol at all. */
+      return { prefix: val('currencySymbol').trim(), dp: 2 };
     }
     return CURRENCIES[code] || CURRENCIES.MYR;
   }
@@ -118,7 +116,8 @@
     var v = Number(n);
     if (!isFinite(v)) v = 0;
     var c = currency();
-    return c.prefix + ' ' + v.toLocaleString('en-MY', { minimumFractionDigits: c.dp, maximumFractionDigits: c.dp });
+    var n = v.toLocaleString('en-MY', { minimumFractionDigits: c.dp, maximumFractionDigits: c.dp });
+    return c.prefix ? c.prefix + ' ' + n : n;
   }
 
   function qty(n) {
@@ -278,7 +277,8 @@
 
     /* The money hints beside the discount and deposit fields follow the chosen currency. */
     Array.prototype.forEach.call(document.querySelectorAll('[data-cur]'), function (el) {
-      el.textContent = currency().prefix;
+      var pre = currency().prefix;
+      el.textContent = pre ? pre + ', ' : '';     /* the comma belongs to the symbol, not the label */
     });
 
     /* Notes and payment details */

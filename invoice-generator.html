@@ -26,10 +26,10 @@
 
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=202611300407">
-<link rel="stylesheet" href="assets/blueprint.css?v=202611300407">
-<link rel="stylesheet" href="assets/generator.css?v=202611300407">
-<script src="assets/generator.js?v=202611300407" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=202611300412">
+<link rel="stylesheet" href="assets/blueprint.css?v=202611300412">
+<link rel="stylesheet" href="assets/generator.css?v=202611300412">
+<script src="assets/generator.js?v=202611300412" defer></script>
 
 <script type="application/ld+json">
 {
@@ -151,15 +151,15 @@
         <h2>Your business</h2>
         <div class="field">
           <label for="coName">Business name</label>
-          <input id="coName" name="organization" placeholder="Your Company Sdn Bhd">
+          <input id="coName" name="organization">
         </div>
         <div class="field">
           <label for="coAddr">Address</label>
-          <textarea id="coAddr" placeholder="No. 1, Jalan Contoh, 47100 Puchong, Selangor"></textarea>
+          <textarea id="coAddr"></textarea>
         </div>
         <div class="row-2">
-          <div class="field"><label for="coPhone">Phone</label><input id="coPhone" type="tel" placeholder="+6012 345 6789"></div>
-          <div class="field"><label for="coEmail">Email</label><input id="coEmail" type="email" placeholder="hello@company.com"></div>
+          <div class="field"><label for="coPhone">Phone</label><input id="coPhone" type="tel"></div>
+          <div class="field"><label for="coEmail">Email</label><input id="coEmail" type="email"></div>
         </div>
         <div class="row-2">
           <div class="field"><label for="coSsm">Business reg. no.</label><input id="coSsm" placeholder="Company / business number"></div>
@@ -170,15 +170,15 @@
         <h2>Bill to</h2>
         <div class="field">
           <label for="clName">Client name</label>
-          <input id="clName" placeholder="Client name">
+          <input id="clName">
         </div>
         <div class="field">
           <label for="clAddr">Address</label>
-          <textarea id="clAddr" placeholder="No. 2, Jalan Pelanggan, 40170 Shah Alam, Selangor"></textarea>
+          <textarea id="clAddr"></textarea>
         </div>
         <div class="row-2">
-          <div class="field"><label for="clPhone">Phone</label><input id="clPhone" type="tel" placeholder="+6019 876 5432"></div>
-          <div class="field"><label for="clEmail">Email</label><input id="clEmail" type="email" placeholder="client@email.com"></div>
+          <div class="field"><label for="clPhone">Phone</label><input id="clPhone" type="tel"></div>
+          <div class="field"><label for="clEmail">Email</label><input id="clEmail" type="email"></div>
         </div>
 
         <h2>Invoice details</h2>
@@ -188,7 +188,7 @@
         </div>
         <div class="row-2">
           <div class="field"><label for="tailDate">Payment due</label><input id="tailDate" type="date"></div>
-          <div class="field"><label for="currency">Currency</label><select id="currency"><option value="MYR">MYR — RM</option><option value="SGD">SGD — S$</option><option value="IDR">IDR — Rp</option><option value="THB">THB — ฿</option><option value="PHP">PHP — ₱</option><option value="VND">VND — ₫</option><option value="BND">BND — B$</option><option value="CNY">CNY — ¥</option><option value="HKD">HKD — HK$</option><option value="TWD">TWD — NT$</option><option value="INR">INR — ₹</option><option value="AUD">AUD — A$</option><option value="NZD">NZD — NZ$</option><option value="AED">AED — AED</option><option value="GBP">GBP — £</option><option value="USD">USD — US$</option><option value="EUR">EUR — €</option><option value="OTHER">Other — type your own</option></select></div><div class="field" id="curSymWrap" hidden><label for="currencySymbol">Currency symbol</label><input id="currencySymbol" maxlength="6" placeholder="$"></div>
+          <div class="field"><label for="currency">Currency</label><select id="currency"><option value="MYR">MYR — RM</option><option value="SGD">SGD — S$</option><option value="IDR">IDR — Rp</option><option value="THB">THB — ฿</option><option value="PHP">PHP — ₱</option><option value="VND">VND — ₫</option><option value="BND">BND — B$</option><option value="CNY">CNY — ¥</option><option value="HKD">HKD — HK$</option><option value="TWD">TWD — NT$</option><option value="INR">INR — ₹</option><option value="AUD">AUD — A$</option><option value="NZD">NZD — NZ$</option><option value="AED">AED — AED</option><option value="GBP">GBP — £</option><option value="USD">USD — US$</option><option value="EUR">EUR — €</option><option value="OTHER">Other — type your own</option></select></div><div class="field" id="curSymWrap" hidden><label for="currencySymbol">Currency symbol</label><input id="currencySymbol" maxlength="6"></div>
         </div>
 
         <h2>Items</h2>
@@ -199,8 +199,8 @@
 
         <h2>Discount, tax &amp; deposit</h2>
         <div class="field">
-          <label for="discount">Discount <span class="opt">(<span data-cur>RM</span>, optional)</span></label>
-          <input id="discount" type="number" step="any" min="0" inputmode="decimal" placeholder="0.00">
+          <label for="discount">Discount <span class="opt">(<span data-cur>RM, </span>optional)</span></label>
+          <input id="discount" type="number" step="any" min="0" inputmode="decimal">
         </div>
         <div class="check">
           <input type="checkbox" id="taxOn">
@@ -214,22 +214,22 @@
           <div class="field"><label for="taxRate">Rate (%)</label><input id="taxRate" type="number" step="0.5" min="0" inputmode="decimal" value="6"></div>
         </div><div class="taxchips"><span class="taxchips-l">Quick fill</span><button type="button" data-taxchip="SST">SST</button><button type="button" data-taxchip="GST">GST</button><button type="button" data-taxchip="VAT">VAT</button><button type="button" data-taxchip="PPN">PPN</button></div>
         <div class="field">
-          <label for="paid">Deposit already paid <span class="opt">(<span data-cur>RM</span>, optional)</span></label>
-          <input id="paid" type="number" step="any" min="0" inputmode="decimal" placeholder="0.00">
+          <label for="paid">Deposit already paid <span class="opt">(<span data-cur>RM, </span>optional)</span></label>
+          <input id="paid" type="number" step="any" min="0" inputmode="decimal">
         </div>
 
         <h2>How to pay you</h2>
         <div class="field">
           <label for="bankName">Bank</label>
-          <input id="bankName" placeholder="Maybank">
+          <input id="bankName">
         </div>
         <div class="field">
           <label for="bankHolder">Account name</label>
-          <input id="bankHolder" placeholder="Your Company Sdn Bhd">
+          <input id="bankHolder">
         </div>
         <div class="field">
           <label for="bankAcct">Account number</label>
-          <input id="bankAcct" inputmode="numeric" placeholder="5123 4567 8901">
+          <input id="bankAcct" inputmode="numeric">
         </div>
 
         <h2>Notes</h2>
@@ -449,7 +449,7 @@ Late payment may be subject to a service charge.</textarea>
     </div>
   </div>
 </div></div>
-<script src="assets/blueprint.js?v=202611300407" defer></script>
+<script src="assets/blueprint.js?v=202611300412" defer></script>
 <div class="noprint"><div class="bp-modal-backdrop" id="gen-pdf" hidden>
   <div class="bp-modal" role="dialog" aria-modal="true" aria-labelledby="gen-pdf-title">
     <button class="bp-modal-close" type="button" data-pdf-close aria-label="Close">×</button>
