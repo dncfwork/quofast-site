@@ -374,3 +374,33 @@
    the labels — at this column width "(optional)" made the longer label wrap and the two inputs
    stopped lining up. */
 .reg-note { margin: 6px 0 0; font-size: 12px; color: var(--muted, #6A7690); }
+
+/* Unit: free text with its own menu. A <datalist> was tried first and cannot do this — every
+   browser filters it by the value already in the box, so a field reading "sqft" offered only
+   "sqft" and the other eight units were unreachable without clearing the field first. */
+.unit-combo { position: relative; }
+.unit-combo input { width: 100%; padding-right: 30px; }
+.unit-toggle {
+  position: absolute; top: 50%; right: 4px; transform: translateY(-50%);
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  border: 0; background: none; color: #6A7690; border-radius: 6px; padding: 0;
+}
+.unit-toggle:hover { color: #0A4CE6; background: #EEF3FF; }
+.unit-toggle svg { width: 10px; height: 6px; }
+.unit-opts {
+  /* Above the sticky action bar (z-index 2) with room to spare — both sit in the same
+     stacking context, form.editor. .unit-combo.up flips the menu over the field when
+     there is not enough room below, which is most of the time on a short screen. */
+  position: absolute; z-index: 50; top: calc(100% + 4px); left: 0; min-width: 100%;
+  margin: 0; padding: 5px; list-style: none;
+  max-height: 232px; overflow-y: auto;
+  background: #fff; border: 1px solid #DCE3F0; border-radius: 12px;
+  box-shadow: 0 18px 40px -16px rgba(10, 40, 120, .4);
+}
+.unit-opts li {
+  padding: 8px 12px; border-radius: 8px; font-size: 14px; color: #0B1630;
+  cursor: pointer; white-space: nowrap; min-height: 36px; display: flex; align-items: center;
+}
+.unit-opts li:hover, .unit-opts li:focus { background: #EEF3FF; color: #0A4CE6; outline: none; }
+
+.unit-combo.up .unit-opts { top: auto; bottom: calc(100% + 4px); }

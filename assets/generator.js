@@ -34,7 +34,7 @@
       due: 'AMOUNT DUE',
       balance: 'BALANCE DUE',
       reset: 'Clear this document and start again?',
-      ui: { desc: 'Description', qty: 'Qty', unit: 'Unit', unitHint: 'sqft, hour, trip…', price: 'Unit price',
+      ui: { desc: 'Description', qty: 'Qty', unit: 'Unit', unitHint: 'sqft, hour, trip…', unitPick: 'Choose a unit', price: 'Unit price',
             hint: 'What are you charging for?', remove: 'Remove this item' },
       items: [
         { desc: 'Floor tiling — supply and lay', qty: 600, unit: 'sqft', price: 12 },
@@ -52,7 +52,7 @@
       due: 'PERLU DIBAYAR',
       balance: 'BAKI PERLU DIBAYAR',
       reset: 'Kosongkan dokumen ini dan mula semula?',
-      ui: { desc: 'Keterangan', qty: 'Kuantiti', unit: 'Unit', unitHint: 'kaki persegi, jam, trip…', price: 'Harga seunit',
+      ui: { desc: 'Keterangan', qty: 'Kuantiti', unit: 'Unit', unitHint: 'kaki persegi, jam, trip…', unitPick: 'Pilih unit', price: 'Harga seunit',
             hint: 'Apa yang anda caj?', remove: 'Buang item ini' },
       items: [
         { desc: 'Kerja jubin lantai — bekal dan pasang', qty: 600, unit: 'sqft', price: 12 },
@@ -152,13 +152,16 @@
 
   /* ------------------------------------------------------------------ line items */
 
-  /* The unit is free text with a suggestion list, not a dropdown. A closed list is wrong the
-     moment someone bills in m², roll, trip, pax or anything else their trade uses — and the
-     tool now serves seventeen currencies, so that moment is every day. One datalist for the
-     whole form: an id has to be unique, and every row points at the same suggestions. */
-  var UNIT_LIST = '<datalist id="unit-list">' +
-    UNITS.map(function (u) { return '<option value="' + u + '"></option>'; }).join('') +
-    '</datalist>';
+  /* The unit has to be both: typed freely (m², roll, trip, pax — whatever the trade bills in,
+     and the tool now serves seventeen currencies) and picked from a list. A <datalist> cannot
+     do the second: every browser filters it by what is already in the box, so a field holding
+     "sqft" offers only "sqft". So it is a text input with its own small menu. */
+  function unitMenu(i) {
+    return '<ul class="unit-opts" id="uo' + i + '" role="listbox" hidden>' +
+      UNITS.map(function (u) {
+        return '<li role="option" tabindex="-1" data-unit="' + u + '">' + u + '</li>';
+      }).join('') + '</ul>';
+  }
 
   function lineHtml(it, i) {
     return '' +
@@ -174,8 +177,13 @@
           '<div><label class="sub-label" for="q' + i + '">' + T.ui.qty + '</label>' +
             '<input id="q' + i + '" type="number" step="any" min="0" inputmode="decimal" value="' + esc(it.qty) + '" data-set="qty" data-i="' + i + '"></div>' +
           '<div><label class="sub-label" for="u' + i + '">' + T.ui.unit + '</label>' +
-            '<input id="u' + i + '" list="unit-list" autocomplete="off" value="' + esc(it.unit) + '" data-set="unit" data-i="' + i + '" placeholder="' + T.ui.unitHint + '">' +
-            '</div>' +
+            '<div class="unit-combo">' +
+              '<input id="u' + i + '" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="uo' + i + '" value="' + esc(it.unit) + '" data-set="unit" data-i="' + i + '" placeholder="' + T.ui.unitHint + '">' +
+              '<button type="button" class="unit-toggle" data-unit-toggle="' + i + '" tabindex="-1" aria-label="' + T.ui.unitPick + '">' +
+                '<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
+              '</button>' +
+              unitMenu(i) +
+            '</div></div>' +
           '<div><label class="sub-label" for="p' + i + '">' + T.ui.price + '</label>' +
             '<input id="p' + i + '" type="number" step="any" min="0" inputmode="decimal" value="' + esc(it.price) + '" data-set="price" data-i="' + i + '"></div>' +
         '</div>' +
@@ -183,7 +191,7 @@
   }
 
   function drawLines() {
-    $('items').innerHTML = items.map(lineHtml).join('') + UNIT_LIST;
+    $('items').innerHTML = items.map(lineHtml).join('');
   }
 
   function addItem() {
@@ -577,5 +585,50 @@
     box.value = chip.getAttribute('data-taxchip');
     box.dispatchEvent(new Event('input', { bubbles: true }));
   });
+
+
+  /* Unit menu: the arrow opens the full list whatever is typed, a click fills the box, Esc and
+     an outside click close it. Typing is never intercepted — the input is the source of truth. */
+  (function () {
+    function closeAll(except) {
+      Array.prototype.forEach.call(document.querySelectorAll('.unit-opts'), function (m) {
+        if (m === except) return;
+        m.hidden = true;
+        var inp = m.parentNode.querySelector('input');
+        if (inp) inp.setAttribute('aria-expanded', 'false');
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var toggle = e.target.closest('[data-unit-toggle]');
+      if (toggle) {
+        e.preventDefault();
+        var menu = toggle.parentNode.querySelector('.unit-opts');
+        var open = menu.hidden;
+        closeAll(menu);
+        menu.hidden = !open;
+        if (open) {
+          /* Open upwards when the list would run off the bottom of the window. */
+          var box = toggle.parentNode.getBoundingClientRect();
+          var need = Math.min(menu.scrollHeight, 232) + 10;
+          toggle.parentNode.classList.toggle('up', box.bottom + need > window.innerHeight);
+        }
+        toggle.parentNode.querySelector('input').setAttribute('aria-expanded', open ? 'true' : 'false');
+        return;
+      }
+      var opt = e.target.closest('.unit-opts [data-unit]');
+      if (opt) {
+        var box = opt.closest('.unit-combo').querySelector('input');
+        box.value = opt.getAttribute('data-unit');
+        box.dispatchEvent(new Event('input', { bubbles: true }));
+        closeAll();
+        box.focus();
+        return;
+      }
+      closeAll();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeAll();
+    });
+  })();
 
 })();
