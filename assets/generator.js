@@ -83,17 +83,36 @@
    * "S$" rather than a bare "$", because an invoice that does not say which dollar is a dispute
    * waiting to happen. Rupiah is conventionally written without cents.
    */
+  /* The seventeen the form offers, plus OTHER. dp is what the currency actually uses: the
+     rupiah, the dong and the new Taiwan dollar are not quoted in cents, and printing "Rp
+     1.500,00" marks the document as made by someone who does not work there. */
   var CURRENCIES = {
     MYR: { prefix: 'RM', dp: 2 },
     SGD: { prefix: 'S$', dp: 2 },
-    USD: { prefix: 'US$', dp: 2 },
     IDR: { prefix: 'Rp', dp: 0 },
+    THB: { prefix: '\u0E3F', dp: 2 },
+    PHP: { prefix: '\u20B1', dp: 2 },
+    VND: { prefix: '\u20AB', dp: 0 },
+    BND: { prefix: 'B$', dp: 2 },
+    CNY: { prefix: '\u00A5', dp: 2 },
+    HKD: { prefix: 'HK$', dp: 2 },
+    TWD: { prefix: 'NT$', dp: 0 },
+    INR: { prefix: '\u20B9', dp: 2 },
+    AUD: { prefix: 'A$', dp: 2 },
+    NZD: { prefix: 'NZ$', dp: 2 },
+    AED: { prefix: 'AED', dp: 2 },
     GBP: { prefix: '\u00A3', dp: 2 },
+    USD: { prefix: 'US$', dp: 2 },
     EUR: { prefix: '\u20AC', dp: 2 }
   };
 
   function currency() {
-    return CURRENCIES[val('currency')] || CURRENCIES.MYR;
+    var code = val('currency');
+    if (code === 'OTHER') {
+      /* Whatever they typed, falling back to the code itself so the preview is never blank. */
+      return { prefix: val('currencySymbol') || 'OTHER', dp: 2 };
+    }
+    return CURRENCIES[code] || CURRENCIES.MYR;
   }
 
   function money(n) {
@@ -497,7 +516,26 @@
     var cta = $('dlCta');
     if (cta) cta.hidden = false;
     window.print();
+    /* print() blocks until the dialog closes in some browsers and returns immediately in
+       others, so the modal is raised on the next tick either way — never over the dialog. */
+    setTimeout(function () {
+      var m = document.getElementById('gen-pdf');
+      if (m) m.hidden = false;
+    }, 300);
   });
+
+  /* Closing the "PDF is ready" modal: the × , the "maybe later" button, Esc, or the backdrop. */
+  (function () {
+    var m = document.getElementById('gen-pdf');
+    if (!m) return;
+    function close() { m.hidden = true; }
+    m.addEventListener('click', function (e) {
+      if (e.target === m || e.target.closest('[data-pdf-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !m.hidden) close();
+    });
+  })();
 
   update();
   fit();
@@ -509,4 +547,29 @@
   }
   // Web fonts land after first paint and change the sheet's height.
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  /* "Other — type your own" reveals a symbol box; every other currency hides it again. */
+  function syncCurrencyOther() {
+    var wrap = document.getElementById('curSymWrap');
+    if (!wrap) return;
+    wrap.hidden = val('currency') !== 'OTHER';
+  }
+  var curSel = document.getElementById('currency');
+  if (curSel) {
+    curSel.addEventListener('change', syncCurrencyOther);
+    syncCurrencyOther();
+  }
+
+  /* Quick-fill for the tax name. It only writes the field — the rate stays whatever the user
+     set, because SST at 6% and SST at 8% are both right depending on the work. */
+  document.addEventListener('click', function (e) {
+    var chip = e.target.closest('[data-taxchip]');
+    if (!chip) return;
+    e.preventDefault();
+    var box = document.getElementById('taxLabel');
+    if (!box) return;
+    box.value = chip.getAttribute('data-taxchip');
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
 })();

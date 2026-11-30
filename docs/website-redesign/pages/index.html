@@ -1,0 +1,312 @@
+<!--meta
+out: index.html
+title: QuoFast — Quotation & Invoice App for Small Businesses in Malaysia
+desc: Send a professional, SST-ready quotation from your phone in under a minute, then turn it into an invoice in one tap. Free to download, 7 days of Pro, no card needed.
+header: off
+head: <link rel="stylesheet" href="assets/home.css">
+scripts: <script src="assets/home.js" defer></script>
+cta: Your next quotation can be on its way in a minute. | Free to download · 7 days of Pro · No card needed.
+-->
+
+<!-- ─────────────────────────────── Hero ─────────────────────────────── -->
+<section class="navy hero">
+  <div class="bp-wrap">
+
+    <nav class="hero-nav r" aria-label="Main">
+      <a class="bp-logo" href="index.html" aria-label="QuoFast home">
+        <svg width="30" height="30" viewBox="108 118 800 800" aria-hidden="true"><circle cx="508" cy="518" r="203" fill="none" stroke="#fff" stroke-width="89"/><line x1="546" y1="572" x2="716" y2="742" stroke="#fff" stroke-width="80"/><path d="M92,0 L0,175 L46,175 L30,305 L120,126 L68,126 Z" fill="#14C6B3" transform="translate(737,763) rotate(-45) translate(-60,-152.5)"/></svg>
+        <span class="bp-logo-word">QUO<b>FAST</b></span>
+      </a>
+      <button class="bp-menu-btn hero-menu" type="button" aria-expanded="false" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
+      <div class="hero-links">
+        <a href="how-it-works.html">How it works</a>
+        <a href="features.html">Features</a>
+        <a href="why-quofast.html">Why QuoFast</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="quotation-generator.html">Free tools</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+      <!-- Swaps the hero copy only; the choice is remembered in localStorage. -->
+      <div class="lang" role="group" aria-label="Language">
+        <span class="lang-pill" aria-hidden="true"></span>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="bm" aria-pressed="false">BM</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <button class="btn btn-light" type="button" data-download data-i18n="navCta">Download free</button>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="pill live r d1 hero-chip">
+          <span class="dot" aria-hidden="true"></span>
+          LIVE · <span data-i18n="live">Now on App Store &amp; Google Play</span>
+        </span>
+
+        <h1 class="hero-h1">
+          <span class="blur-in d2" data-i18n="h1a">Quote on the spot.</span>
+          <span class="blur-in d3 cyan" data-i18n="h1b">Invoice when it’s done.</span>
+        </h1>
+
+        <p class="hero-sub r d4" data-i18n="sub">The fastest way for Malaysian businesses to send a professional, SST-ready quotation — from your phone, straight to your client’s WhatsApp.</p>
+
+        <div class="hero-actions r d5">
+          <div class="bp-badges">
+            <a href="https://apps.apple.com/my/app/quofast-quote-invoice/id6797022510" rel="noopener"><img src="assets/badges/app-store-en.svg" alt="Download on the App Store" width="156" height="52"></a>
+            <a href="https://play.google.com/store/apps/details?id=com.quofast.app" rel="noopener"><img src="assets/badges/google-play-en.png" alt="Get it on Google Play" width="176" height="52"></a>
+          </div>
+          <a class="hero-see" href="how-it-works.html"><span data-i18n="seeHow">See how it works</span> <span aria-hidden="true">→</span></a>
+        </div>
+
+        <ul class="hero-ticks r d6" data-i18n-list="checks">
+          <li>No card needed</li><li>Cancel anytime</li><li>7 days of Pro free</li>
+        </ul>
+      </div>
+
+      <!-- Decorative recreation of the app's Invoices tab. Hidden from assistive tech and
+           paused when off-screen; home.js drives the two scenes and the counters. -->
+      <div class="phones lift" aria-hidden="true" data-phones>
+        <div class="phone phone-back">
+          <div class="ph-head">New invoice</div>
+          <div class="ph-client"><span class="ph-av">MP</span><span>Menara Prima Sdn Bhd</span></div>
+          <div class="ph-item i1"><span>Install 1.5HP inverter aircond</span><b>1,450.00</b></div>
+          <div class="ph-item i2"><span>Copper piping 15 ft × RM 18</span><b>270.00</b></div>
+          <div class="ph-item i3"><span>Bracket, trunking &amp; drainage</span><b>180.00</b></div>
+          <div class="ph-sst"><span>SST 8%</span><span class="ph-switch"><i></i></span></div>
+          <div class="ph-total"><span>Total</span><b data-count="ed">RM 2,052.00</b></div>
+          <div class="ph-send">Send</div>
+        </div>
+
+        <div class="phone phone-front">
+          <div class="ph-tabhead">Invoices</div>
+          <div class="ph-out">
+            <span class="ph-out-l">Outstanding</span>
+            <b class="ph-out-v" data-count="out">RM 9,230.00</b>
+            <span class="ph-out-s">Collected RM 4,300.00 · <i data-pct>32%</i></span>
+            <span class="ph-bar"><i data-bar></i></span>
+          </div>
+          <div class="ph-chips"><span class="on">All</span><span>Unpaid</span><span>Overdue</span><span>Paid</span></div>
+          <div class="ph-rows">
+            <div class="ph-row ph-new" data-newrow>
+              <span class="ph-av blue">MP</span>
+              <span class="ph-row-m"><b>Menara Prima Sdn Bhd</b><i>INV-2026-035 · Due 14 Dec</i></span>
+              <span class="ph-row-r"><b>RM 2,052.00</b><em class="st unpaid">Unpaid</em></span>
+            </div>
+            <div class="ph-row">
+              <span class="ph-av red">AR</span>
+              <span class="ph-row-m"><b>Aisyah Rahim</b><i class="od">INV-2026-034 · Overdue 6 days</i></span>
+              <span class="ph-row-r"><b>RM 5,200.00</b><em class="st overdue">Overdue</em></span>
+            </div>
+            <div class="ph-row">
+              <span class="ph-av blue">DS</span>
+              <span class="ph-row-m"><b>Devi Suppiah</b><i>INV-2026-033 · Due 2 Dec</i></span>
+              <span class="ph-row-r"><b>RM 1,980.00</b><em class="st partial">Partially paid</em></span>
+            </div>
+            <div class="ph-row">
+              <span class="ph-av blue">MP</span>
+              <span class="ph-row-m"><b>Menara Prima Sdn Bhd</b><i>INV-2026-032 · Due 8 Dec</i></span>
+              <span class="ph-row-r"><b>RM 3,040.00</b><em class="st unpaid">Unpaid</em></span>
+            </div>
+          </div>
+          <div class="ph-fab">New invoice</div>
+          <div class="ph-tabs"><span></span><span></span><span class="scan"></span><span></span><span></span></div>
+        </div>
+
+        <div class="ph-toast" data-toast>✓ Invoice sent · RM 2,052.00 · just now</div>
+      </div>
+    </div>
+
+    <ul class="hero-stats r d6">
+      <li><b>&lt; 1 min</b><span>to send a quote</span></li>
+      <li><b>1 tap</b><span>quote → invoice</span></li>
+      <li><b>3 languages</b><span>EN · BM · 中文</span></li>
+      <li><b>0</b><span>ads or trackers</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───────────────────────────── Built for ──────────────────────────── -->
+<section class="trades">
+  <div class="bp-wrap trades-wrap">
+    <span class="trades-label">Built for</span>
+    <div class="trades-track" aria-hidden="true">
+      <div class="marq">
+        <span>Aircon &amp; M&amp;E / Renovation / Plumbing / Cleaning / Printing / Catering / Freelancers / Electrical / Landscaping / Events / </span>
+        <span>Aircon &amp; M&amp;E / Renovation / Plumbing / Cleaning / Printing / Catering / Freelancers / Electrical / Landscaping / Events / </span>
+      </div>
+    </div>
+    <p class="bp-sr">Built for air-conditioning and M&amp;E, renovation, plumbing, cleaning, printing, catering, freelancers, electrical, landscaping and events.</p>
+  </div>
+</section>
+
+<!-- ─────────────────────────── Three steps ──────────────────────────── -->
+<section class="sec">
+  <div class="bp-wrap">
+    <div class="sv sec-head">
+      <h2>The quote that wins the job is the one that arrives first.</h2>
+      <p>Send it before you leave the site. Your client has a clean PDF while the other guy is still driving back to the office.</p>
+    </div>
+    <ol class="steps">
+      <li class="card sv"><span class="step-n">01</span><h3>Add the job</h3><p>Pick a client from your contacts. List work, hours or materials with quantity and price.</p></li>
+      <li class="card sv"><span class="step-n">02</span><h3>Make it look like you</h3><p>Your logo, company details and bank account on every PDF. Your template, your colour.</p></li>
+      <li class="card sv step-hi"><span class="step-n">03</span><h3>Send it. Get paid.</h3><p>WhatsApp or email. One tap turns the accepted quote into an invoice. Track every payment.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ──────────────────────────── Feature bento ───────────────────────── -->
+<section class="sec">
+  <div class="bp-wrap">
+    <div class="bento">
+      <article class="card navy sv bento-a">
+        <p class="label">One tap</p>
+        <h3>Quotation to invoice. Nothing retyped.</h3>
+        <p>Every item carries over the moment your client says yes — numbering, tax and all.</p>
+      </article>
+      <article class="card sv bento-b">
+        <p class="label">Get paid</p>
+        <h3>Know exactly who owes you.</h3>
+        <p>Paid, unpaid, partially paid and overdue — with your monthly total on one screen.</p>
+      </article>
+      <article class="card sv bento-c">
+        <p class="label">Scanner</p>
+        <h3>Snap receipts. Keep them with the job.</h3>
+        <p>Auto-crop, sharpen and compress into a small PDF — ready for tax time.</p>
+      </article>
+      <article class="card sv bento-d">
+        <p class="label">Tax &amp; reports</p>
+        <h3>SST done right, every time.</h3>
+        <p>Set your rate and registration number once. See cash collected, quotes won and tax charged by month — in your own country's currency.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────── Old way ────────────────────────────── -->
+<section class="sec grid-l">
+  <div class="bp-wrap">
+    <p class="label sv" style="text-align:center">Why QuoFast</p>
+    <h2 class="sv" style="text-align:center;margin:8px 0 40px">Stop doing quotes the old way.</h2>
+    <div class="table-scroll sv">
+      <table class="cmp">
+        <thead><tr><th><span class="bp-sr">What</span></th><th>The old way</th><th class="hi">QuoFast</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Where you make it</th><td>Back at the office, at night</td><td class="hi">On site, on your phone</td></tr>
+          <tr><th scope="row">SST</th><td>Calculated by hand</td><td class="hi">Added automatically</td></tr>
+          <tr><th scope="row">Quote → invoice</th><td>Copy, paste, retype</td><td class="hi">One tap</td></tr>
+          <tr><th scope="row">How it looks</th><td>Generic template</td><td class="hi">Your logo, your colours</td></tr>
+          <tr><th scope="row">Who owes you</th><td>Scroll through WhatsApp</td><td class="hi">Paid / unpaid / overdue at a glance</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sv" style="text-align:center;margin-top:28px"><a href="why-quofast.html">The full case for switching →</a></p>
+  </div>
+</section>
+
+<!-- ───────────────────────────── Pricing ────────────────────────────── -->
+<section class="sec" id="pricing">
+  <div class="bp-wrap">
+    <div class="sv sec-head">
+      <p class="label">Pricing</p>
+      <h2>One plan. Pay monthly or yearly.</h2>
+      <p>Try everything free first. No card needed.</p>
+    </div>
+    <div class="plans">
+      <article class="card sv plan">
+        <h3>Monthly</h3>
+        <p class="price">RM 29.90<span>/ month</span></p>
+        <ul class="ticks">
+          <li>Unlimited quotations &amp; invoices — send, share, print</li>
+          <li>100 document scans a month</li>
+          <li>Your logo, templates &amp; tax settings</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <button class="btn btn-primary shine" type="button" data-download>Start free trial</button>
+      </article>
+      <article class="card navy sv plan plan-year">
+        <span class="plan-flag">Best value · save 44%</span>
+        <h3>Yearly</h3>
+        <p class="price">RM 199.90<span>/ year</span></p>
+        <p class="plan-eq">≈ RM 16.66 a month</p>
+        <ul class="ticks">
+          <li>Everything in monthly</li>
+          <li>300 document scans a month — triple</li>
+          <li>Two months cheaper than paying monthly</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <button class="btn btn-light" type="button" data-download>Start free trial</button>
+      </article>
+    </div>
+    <ol class="trial-strip sv">
+      <li><b>1</b><span>Your Pro trial begins at your first send or scan. No card.</span></li>
+      <li><b>2</b><span>It runs for 7 days or 3 sent documents — whichever comes first.</span></li>
+      <li><b>3</b><span>Pick monthly or yearly to keep sending and scanning. Nothing is deleted.</span></li>
+    </ol>
+    <p class="sv" style="text-align:center;margin-top:22px"><a href="pricing.html">Full pricing and what's included →</a></p>
+  </div>
+</section>
+
+<!-- ──────────────────────────── Free tools ──────────────────────────── -->
+<section class="sec grid-l">
+  <div class="bp-wrap">
+    <div class="sv sec-head">
+      <p class="label">Free tools · no sign-up</p>
+      <h2>Need one PDF right now?</h2>
+      <p>Make a quotation or invoice in your browser. Free, no watermark, nothing uploaded.</p>
+    </div>
+    <div class="tools">
+      <a class="card sv tool" href="quotation-generator.html">
+        <p class="label">Quotation generator</p>
+        <h3>Free quotation, ready in minutes</h3>
+        <p>A clean PDF quote in your currency, with your own tax and registration number.</p>
+        <ul class="ticks"><li>Any currency — or type your own</li><li>Your tax name and rate</li><li>English or BM</li></ul>
+        <span class="tool-go">Make a quotation →</span>
+      </a>
+      <a class="card sv tool" href="invoice-generator.html">
+        <p class="label">Invoice generator</p>
+        <h3>Free invoice, ready to be paid</h3>
+        <p>Any currency and tax, bank details, deposits and the balance due — on one clean PDF.</p>
+        <ul class="ticks"><li>Deposit &amp; balance due</li><li>Your bank details</li><li>English or BM</li></ul>
+        <span class="tool-go">Make an invoice →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────── FAQ ──────────────────────────────── -->
+<section class="sec">
+  <div class="bp-wrap faq-wrap">
+    <h2 class="sv" style="text-align:center;margin-bottom:34px">Questions</h2>
+    <div class="faq sv">
+      <details name="faq" open>
+        <summary>How much does QuoFast cost?</summary>
+        <p>One plan: RM 29.90 a month or RM 199.90 a year. Try it free first — the trial starts at your first send or scan and runs for 7 days or 3 sent documents, whichever comes first. No card needed.</p>
+      </details>
+      <details name="faq">
+        <summary>What happens when the trial ends?</summary>
+        <p>Choose monthly or yearly to keep sending and scanning. Nothing is deleted: your drafts, documents and receipts stay viewable and exportable, and anything you have already sent can be sent again.</p>
+      </details>
+      <details name="faq">
+        <summary>Does it work on iPhone and Android?</summary>
+        <p>Yes — QuoFast is on both the App Store and Google Play.</p>
+      </details>
+      <details name="faq">
+        <summary>Do I need an SSM-registered company?</summary>
+        <p>No. Freelancers and sole traders use QuoFast too. The registration number is optional.</p>
+      </details>
+      <details name="faq">
+        <summary>Can I add my logo?</summary>
+        <p>Yes. Your logo, company details and bank account appear on every PDF.</p>
+      </details>
+      <details name="faq">
+        <summary>Is my data safe?</summary>
+        <p>Data is encrypted in transit and never sold. No ads, no tracking, and you can delete your account from inside the app at any time.</p>
+      </details>
+      <details name="faq">
+        <summary>How do I cancel?</summary>
+        <p>Cancel anytime from your App Store or Google Play subscriptions. You keep Pro until the period you paid for ends.</p>
+      </details>
+    </div>
+    <p class="sv" style="text-align:center;margin-top:26px"><a href="faq.html">All questions →</a></p>
+  </div>
+</section>

@@ -98,3 +98,71 @@
     if (e.target === modal) close();
   });
 })();
+
+/*
+ * FAQ search (HANDOFF §3): filters the questions already on the page. No index, no network —
+ * every answer is in the HTML, which is also why they all start open and stay crawlable.
+ */
+(function () {
+  'use strict';
+  var box = document.querySelector('[data-faq-search]');
+  if (!box) return;
+  var groups = Array.prototype.slice.call(document.querySelectorAll('[data-faq]'));
+  if (!groups.length) return;
+
+  function section(el) { return el.closest('section'); }
+
+  box.addEventListener('input', function () {
+    var q = box.value.trim().toLowerCase();
+    var total = 0;
+    groups.forEach(function (g) {
+      var shown = 0;
+      Array.prototype.forEach.call(g.children, function (item) {
+        var hit = !q || (item.textContent || '').toLowerCase().indexOf(q) !== -1;
+        item.hidden = !hit;
+        if (hit) shown++;
+      });
+      total += shown;
+      /* Hide a whole category when nothing in it matches, so the headings do not float alone. */
+      var sec = section(g);
+      if (sec) sec.hidden = shown === 0;
+    });
+    var note = document.getElementById('faq-none');
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'faq-none';
+      note.className = 'bp-wrap qa-empty';
+      note.style.padding = '0 24px 60px';
+      note.setAttribute('role', 'status');
+      groups[0].closest('section').parentNode.insertBefore(note, groups[0].closest('section'));
+    }
+    note.textContent = total ? '' : 'No question matches “' + box.value.trim() + '”. Email support@quofast.app and we will answer it.';
+    note.hidden = total > 0;
+  });
+})();
+
+/* Legal-page language switch: the three translations are all in the page, one shown at a time. */
+(function () {
+  'use strict';
+  var box = document.querySelector('.legal-switch');
+  if (!box) return;
+  function show(code) {
+    document.querySelectorAll('[data-legal]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-legal') !== code;
+    });
+    box.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-legal-lang') === code ? 'true' : 'false');
+    });
+    document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code;
+    try { localStorage.setItem('qf-lang', code); } catch (e) { /* private mode */ }
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-legal-lang]');
+    if (b) show(b.getAttribute('data-legal-lang'));
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('qf-lang'); } catch (e) { saved = null; }
+  /* 'bm' is what the home page calls Malay; the legal pages call it 'ms'. */
+  if (saved === 'bm') saved = 'ms';
+  if (saved && document.querySelector('[data-legal="' + saved + '"]')) show(saved);
+})();

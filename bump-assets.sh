@@ -13,7 +13,7 @@ cd "$(dirname "$0")"
 V="$(date -u +%Y%m%d%H%M)"
 for f in *.html; do
   # Strip any existing ?v= then re-stamp, so the script is safe to run repeatedly.
-  perl -pi -e 's{(href|src)="(assets/(?:site|generator)\.(?:css|js))(\?v=\d+)?"}{$1="$2?v='"$V"'"}g' "$f"
+  perl -pi -e 's{(href|src)="(assets/(?:site|generator|blueprint|home)\.(?:css|js))(\?v=\d+)?"}{$1="$2?v='"$V"'"}g' "$f"
 done
 echo "assets stamped ?v=$V"
 grep -ho 'assets/[a-z]*\.\(css\|js\)?v=[0-9]*' *.html | sort -u
