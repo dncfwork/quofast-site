@@ -28,13 +28,13 @@
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       company: 'Your business name',
       client: 'Client name',
-      ssm: 'SSM No. ',
-      sst: 'SST No. ',
+      ssm: 'Reg. no. ',
+      sst: 'Tax reg. no. ',
       total: 'TOTAL',
       due: 'AMOUNT DUE',
       balance: 'BALANCE DUE',
       reset: 'Clear this document and start again?',
-      ui: { desc: 'Description', qty: 'Qty', unit: 'Unit', price: 'Unit price',
+      ui: { desc: 'Description', qty: 'Qty', unit: 'Unit', unitHint: 'sqft, hour, trip…', price: 'Unit price',
             hint: 'What are you charging for?', remove: 'Remove this item' },
       items: [
         { desc: 'Floor tiling — supply and lay', qty: 600, unit: 'sqft', price: 12 },
@@ -46,13 +46,13 @@
       months: ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'],
       company: 'Nama perniagaan anda',
       client: 'Nama pelanggan',
-      ssm: 'No. SSM ',
-      sst: 'No. SST ',
+      ssm: 'No. pendaftaran ',
+      sst: 'No. pendaftaran cukai ',
       total: 'JUMLAH',
       due: 'PERLU DIBAYAR',
       balance: 'BAKI PERLU DIBAYAR',
       reset: 'Kosongkan dokumen ini dan mula semula?',
-      ui: { desc: 'Keterangan', qty: 'Kuantiti', unit: 'Unit', price: 'Harga seunit',
+      ui: { desc: 'Keterangan', qty: 'Kuantiti', unit: 'Unit', unitHint: 'kaki persegi, jam, trip…', price: 'Harga seunit',
             hint: 'Apa yang anda caj?', remove: 'Buang item ini' },
       items: [
         { desc: 'Kerja jubin lantai — bekal dan pasang', qty: 600, unit: 'sqft', price: 12 },
@@ -152,10 +152,15 @@
 
   /* ------------------------------------------------------------------ line items */
 
+  /* The unit is free text with a suggestion list, not a dropdown. A closed list is wrong the
+     moment someone bills in m², roll, trip, pax or anything else their trade uses — and the
+     tool now serves seventeen currencies, so that moment is every day. One datalist for the
+     whole form: an id has to be unique, and every row points at the same suggestions. */
+  var UNIT_LIST = '<datalist id="unit-list">' +
+    UNITS.map(function (u) { return '<option value="' + u + '"></option>'; }).join('') +
+    '</datalist>';
+
   function lineHtml(it, i) {
-    var opts = UNITS.map(function (u) {
-      return '<option value="' + u + '"' + (u === it.unit ? ' selected' : '') + '>' + u + '</option>';
-    }).join('');
     return '' +
       '<div class="line">' +
         '<button type="button" class="kill" data-kill="' + i + '" aria-label="' + T.ui.remove + '">' +
@@ -169,7 +174,8 @@
           '<div><label class="sub-label" for="q' + i + '">' + T.ui.qty + '</label>' +
             '<input id="q' + i + '" type="number" step="any" min="0" inputmode="decimal" value="' + esc(it.qty) + '" data-set="qty" data-i="' + i + '"></div>' +
           '<div><label class="sub-label" for="u' + i + '">' + T.ui.unit + '</label>' +
-            '<select id="u' + i + '" data-set="unit" data-i="' + i + '">' + opts + '</select></div>' +
+            '<input id="u' + i + '" list="unit-list" autocomplete="off" value="' + esc(it.unit) + '" data-set="unit" data-i="' + i + '" placeholder="' + T.ui.unitHint + '">' +
+            '</div>' +
           '<div><label class="sub-label" for="p' + i + '">' + T.ui.price + '</label>' +
             '<input id="p' + i + '" type="number" step="any" min="0" inputmode="decimal" value="' + esc(it.price) + '" data-set="price" data-i="' + i + '"></div>' +
         '</div>' +
@@ -177,7 +183,7 @@
   }
 
   function drawLines() {
-    $('items').innerHTML = items.map(lineHtml).join('');
+    $('items').innerHTML = items.map(lineHtml).join('') + UNIT_LIST;
   }
 
   function addItem() {
@@ -356,7 +362,7 @@
       return {
         desc: String(it && it.desc || ''),
         qty: Number(it && it.qty) || 0,
-        unit: UNITS.indexOf(it && it.unit) > -1 ? it.unit : 'nos',
+        unit: it && typeof it.unit === 'string' ? it.unit.slice(0, 16) : 'nos',
         price: Number(it && it.price) || 0
       };
     });
