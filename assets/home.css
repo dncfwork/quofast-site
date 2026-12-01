@@ -175,10 +175,29 @@
 .phones.is-sent .ph-toast { animation: ph-toast .6s var(--ease) both; }
 @keyframes ph-toast { 0% { opacity: 0; transform: translateY(16px) scale(.9); } 70% { opacity: 1; transform: translateY(-3px) scale(1.02); } 100% { opacity: 1; transform: none; } }
 
-@media (max-width: 1100px) { .phones { justify-content: center; } .phone-back { left: -10px; } }
+@media (max-width: 1100px) { .phones { justify-content: center; } }
 @media (max-width: 760px) {
   .phones { min-height: 0; justify-content: center; margin-top: 8px; }
-  .phone-back { display: none; }                /* one phone is the story at this width */
-  .phone-front { width: min(320px, 100%); }
-  .ph-toast { display: none; }
 }
+
+/* ─── Hero mock: fitting a fixed stage onto a phone ───────────────────── */
+/*
+ * The mock is built from inline styles in pages/index.html, and its stage is a hard
+ * 540 x 760 box. A grid track of `1fr` is `minmax(auto, 1fr)`, so that 540px became the
+ * column's minimum and the whole hero laid out 540px wide inside a 342px viewport — with
+ * `.hero { overflow: hidden }` quietly clipping the headline and body copy off the right
+ * edge instead of wrapping them. `min-width: 0` is what lets the track shrink; the zoom
+ * steps then scale the stage to whatever width is left, so the mock fits rather than
+ * being sliced. Each step is the largest value that still clears `100vw - 48px` (the
+ * .bp-wrap gutter) at the bottom of its range.
+ *
+ * zoom, unlike transform, shrinks the layout box too, so the stage's 760px height comes
+ * down with it and leaves no dead space underneath.
+ */
+.hero-grid > * { min-width: 0; }
+
+@media (max-width: 580px) { .phones > div > div { zoom: .86; } }
+@media (max-width: 520px) { .phones > div > div { zoom: .70; } }
+@media (max-width: 430px) { .phones > div > div { zoom: .62; } }
+@media (max-width: 389px) { .phones > div > div { zoom: .56; } }
+@media (max-width: 349px) { .phones > div > div { zoom: .48; } }
